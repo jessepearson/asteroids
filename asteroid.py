@@ -15,9 +15,10 @@ class Asteroid(CircleShape):
 
     def split(self):
         self.kill()
-        if self.radius < ASTEROID_MIN_RADIUS:
+        if self.radius <= ASTEROID_MIN_RADIUS:
             return
         angle = random.uniform(20, 50)
+        print(f"angle: {angle}")
         vector_1 = self.velocity.rotate(angle) * 1.2
         vector_2 = self.velocity.rotate(angle * -1) * 1.2
         new_radius = self.radius - ASTEROID_MIN_RADIUS
